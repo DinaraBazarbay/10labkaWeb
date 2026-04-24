@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Интернет-дүкен{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <a href="{% url 'index' %}">🛒 Интернет-дүкен</a>
+    <nav>
+        <a href="{% url 'index' %}">Басты бет</a>
+        <a href="{% url 'catalog' %}">Каталог</a>
+
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'add_category' %}">+ Санат қос</a>
+        <a href="{% url 'add_product' %}">+ Тауар қос</a>
+        <span style="color: white; margin-left: 15px;"> {{ request.user.username }}</span>
+        <a href="{% url 'logout' %}">Шығу</a>
+        {% else %}
+        <a href="{% url 'login' %}">Кіру</a>
+        <a href="{% url 'register' %}">Тіркелу</a>
+        {% endif %}
+    </nav>
+</header>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    <p>© 2026 Интернет-дүкен. Барлық құқықтар қорғалған.</p>
+</footer>
+
+</body>
+</html>

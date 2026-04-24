@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <h1>{{ product.name }}</h1>
+    <p class="price">{{ product.price }} ₸</p>
+    <p class="rating">⭐ {{ product.rating }}</p>
+    <p>Санат: {{ product.category.name }}</p>
+    <p>Қоймада: {{ product.stock }} дана</p>
+    <p>{{ product.description }}</p>
+
+    <a href="{% url 'add_review' product.id %}" class="btn">+ Пікір қалдыру</a>
+    <a href="{% url 'catalog' %}" class="btn">← Каталогқа қайту</a>
+</div>
+
+<div class="reviews">
+    <h2>Пікірлер</h2>
+    <br>
+    {% if reviews %}
+        {% for review in reviews %}
+            <div class="review-card">
+                <strong>{{ review.author }}</strong>
+                ⭐ {{ review.rating }}
+                <p>{{ review.text }}</p>
+                {{review.created_at}}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-reviews">
+            Әзірге пікірлер жоқ, бірінші болып пікір қалдырыңыз!
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Жаңа санат қосу{% endblock %}
+
+{% block content %}
+<h1>Жаңа санат қосу</h1>
+<br>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сақтау</button>
+</form>
+<br>
+<a href="{% url 'index' %}" class="btn">← Басты бетке қайту</a>
+{% endblock %}

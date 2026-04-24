@@ -1,0 +1,72 @@
+# ЛАБ.10 — ORM КОМАНДАЛАРЫ
+
+# 1. ИМПОРТ
+from shop.models import Category, Product, Order
+
+# 2. САНАТТАР ҚОСУ (5 санат)
+cat1 = Category.objects.create(name="Смартфондар", slug="smartfony", description="Барлық смартфондар")
+cat2 = Category.objects.create(name="Ноутбуктер", slug="noutbuki", description="Жұмыс пен ойын үшін")
+cat3 = Category.objects.create(name="Планшеттер", slug="planshety", description="Android және iOS")
+cat4 = Category.objects.create(name="Аксессуарлар", slug="aksessuary", description="Чехолдар, кабельдер")
+cat5 = Category.objects.create(name="Теледидарлар", slug="televizory", description="Smart TV теледидарлар")
+
+# 3. ТАУАРЛАР ҚОСУ (15 тауар)
+Product.objects.create(category=cat1, name="Samsung Galaxy S24", slug="samsung-s24", price=399990, stock=20, rating=4.8)
+Product.objects.create(category=cat1, name="iPhone 15", slug="iphone-15", price=599990, stock=15, rating=4.9)
+Product.objects.create(category=cat1, name="Xiaomi Redmi Note 13", slug="xiaomi-note13", price=179990, stock=50, rating=4.5)
+Product.objects.create(category=cat2, name="ASUS VivoBook 15", slug="asus-vivobook", price=349990, stock=10, rating=4.4)
+Product.objects.create(category=cat2, name="Lenovo IdeaPad 5", slug="lenovo-ideapad", price=429990, stock=8, rating=4.6)
+Product.objects.create(category=cat2, name="MacBook Air M2", slug="macbook-air-m2", price=899990, stock=5, rating=4.9)
+Product.objects.create(category=cat3, name="iPad 10th Gen", slug="ipad-10", price=399990, stock=12, rating=4.7)
+Product.objects.create(category=cat3, name="Samsung Galaxy Tab S9", slug="samsung-tab-s9", price=499990, stock=7, rating=4.6)
+Product.objects.create(category=cat3, name="Huawei MatePad 11", slug="huawei-matepad", price=249990, stock=18, rating=4.3)
+Product.objects.create(category=cat4, name="Apple AirPods Pro", slug="airpods-pro", price=119990, stock=30, rating=4.8)
+Product.objects.create(category=cat4, name="Samsung 25W ЗУ", slug="samsung-charger", price=14990, stock=100, rating=4.3)
+Product.objects.create(category=cat4, name="Leather Case iPhone", slug="leather-case", price=12990, stock=60, rating=4.1)
+Product.objects.create(category=cat5, name="Samsung 55 QLED", slug="samsung-qled-55", price=699990, stock=6, rating=4.7)
+Product.objects.create(category=cat5, name="LG OLED 65", slug="lg-oled-65", price=1199990, stock=3, rating=4.9)
+Product.objects.create(category=cat5, name="Xiaomi Smart TV 43", slug="xiaomi-tv-43", price=199990, stock=20, rating=4.4)
+
+# 4. ТАПСЫРЫСТАР ҚОСУ
+p1 = Product.objects.get(slug="iphone-15")
+p2 = Product.objects.get(slug="samsung-s24")
+p3 = Product.objects.get(slug="macbook-air-m2")
+Order.objects.create(product=p1, customer_name="Айгерім Бекова", customer_email="aigeri@mail.ru", customer_phone="+77011234567", quantity=1, total_price=599990, address="Алматы, Абай 10", status="delivered")
+Order.objects.create(product=p2, customer_name="Нұрлан Сейітов", customer_email="nurlan@gmail.com", customer_phone="+77029876543", quantity=2, total_price=799980, address="Астана, Достык 5", status="processing")
+Order.objects.create(product=p3, customer_name="Жансая Омарова", customer_email="zhansaya@kz.kz", customer_phone="+77055551122", quantity=1, total_price=899990, address="Алматы, Сейфуллин 100", status="pending")
+
+# Тауарларды көр
+p1 = Product.objects.get(slug="iphone-15")
+p2 = Product.objects.get(slug="macbook-air-m2")
+p3 = Product.objects.get(slug="samsung-s24")
+p4 = Product.objects.get(slug="xiaomi-note13")
+
+# Отзывтар қос
+Review.objects.create(product=p1, author="Нұрлан", text="Өте жақсы телефон!", rating=5)
+Review.objects.create(product=p2, author="Жансая", text="Керемет ноутбук!", rating=5)
+Review.objects.create(product=p3, author="Арман", text="Жақсы телефон", rating=4)
+Review.objects.create(product=p4, author="Dinok", text="Keremet!", rating=4.5)
+
+# 5. ФИЛЬТРАЦИЯ (LOOKUPS)
+Product.objects.filter(price__gte=300000)
+Product.objects.filter(name__icontains="samsung")
+Product.objects.filter(price__gte=200000, name__icontains="xiaomi")
+Product.objects.filter(rating__gte=4.5)
+Product.objects.filter(stock__gt=0, is_available=True)
+
+# 6. СҰРЫПТАУ (ORDER BY)
+Product.objects.all().order_by("-price")
+Product.objects.all().order_by("-rating")
+Order.objects.all().order_by("-ordered_at")
+Product.objects.all().order_by("category", "-price")
+
+# 7. ЖАППАЙ ЖАҢАРТУ (UPDATE)
+Product.objects.filter(price__gt=500000).update(stock=3)
+Product.objects.filter(category=cat4).update(rating=4.5)
+Order.objects.filter(status="pending").update(status="processing")
+Product.objects.filter(name__icontains="xiaomi").update(price=169990)
+
+# 8. ЖОЮ (DELETE)
+Product.objects.filter(slug="leather-case").delete()
+Order.objects.filter(status="cancelled").delete()
+Product.objects.filter(rating__lt=4.3).delete()

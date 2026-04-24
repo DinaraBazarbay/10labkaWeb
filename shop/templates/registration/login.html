@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Кіру{% endblock %}
+
+{% block content %}
+<h1>Жүйеге кіру</h1>
+<br>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Кіру</button>
+</form>
+<br>
+<p>Аккаунтыңыз жоқ па? <a href="{% url 'register' %}">Тіркелу</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Жаңа тауар қосу{% endblock %}
+
+{% block content %}
+<h1>Жаңа тауар қосу</h1>
+<br>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сақтау</button>
+</form>
+<br>
+<a href="{% url 'catalog' %}" class="btn">← Каталогқа қайту</a>
+{% endblock %}
